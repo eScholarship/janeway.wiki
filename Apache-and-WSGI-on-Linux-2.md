@@ -74,7 +74,7 @@ WSGISocketPrefix /apps/eschol/apache/var/run
                 Require all granted
         </Directory>
 
-        WSGIScriptAlias /uc/journal/ /apps/eschol/janeway/src/core/wsgi.py
+        WSGIScriptAlias / /apps/eschol/janeway/src/core/wsgi.py
         WSGIApplicationGroup %{GLOBAL}
         WSGIDaemonProcess janeway python-home=/apps/eschol/.janewayenv python-path=/apps/eschol/janeway/src
         WSGIProcessGroup janeway
