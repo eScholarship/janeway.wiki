@@ -7,10 +7,9 @@ var
 ```
 
 Install httpd and mod_wsgi:
-
 ```
 sudo yum install httpd httpd-devel -y
-virtualenv -p python3 .janewayenv
+# virtualenv -p python3 .janewayenv   # Create virtalenv if you haven't already
 source ~/.janewayenv/bin/activate
 pip3 install mod_wsgi
 ```
@@ -33,7 +32,6 @@ LoadModule rewrite_module         /usr/lib64/httpd/modules/mod_rewrite.so
 LoadModule mpm_prefork_module     /usr/lib64/httpd/modules/mod_mpm_prefork.so
 LoadModule proxy_module           /usr/lib64/httpd/modules/mod_proxy.so
 LoadModule proxy_http_module      /usr/lib64/httpd/modules/mod_proxy_http.so
-#LoadModule wsgi_module           /usr/lib64/httpd/modules/mod_wsgi.so
 LoadModule wsgi_module            /apps/eschol/.janewayenv/lib/python3.7/site-packages/mod_wsgi/server/mod_wsgi-py37.cpython-37m-x86_64-linux-gnu.so
 
 # General config
