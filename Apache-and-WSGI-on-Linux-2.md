@@ -1,20 +1,20 @@
 Create an `apache` directory at the same root where janeway is installed, inside of which the following directories must be placed:
-`
+```
 conf
 htdocs
 logs
 var
-`
+```
 
 Install httpd and mod_wsgi:
 
-`sudo yum install httpd httpd-devel -y
+```sudo yum install httpd httpd-devel -y
 virtualenv -p python3 .janewayenv
 source ~/.janewayenv/bin/activate
-pip3 install mod_wsgi`
+pip3 install mod_wsgi```
 
 httpd.conf file:
-`
+```
 # Modules
 LoadModule alias_module           /usr/lib64/httpd/modules/mod_alias.so
 LoadModule dir_module             /usr/lib64/httpd/modules/mod_dir.so
@@ -59,4 +59,4 @@ Define APACHE_LOG_DIR /apps/eschol/apache/logs
 Listen ${HOST}.escholarship.org:18880
 
 WSGISocketPrefix /apps/eschol/apache/var/run
-`
+```
