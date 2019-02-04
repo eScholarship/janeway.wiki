@@ -14,7 +14,7 @@ source ~/.janewayenv/bin/activate
 pip3 install mod_wsgi
 ```
 
-httpd.conf file:
+Sticking everything - including virtual host config - into main httpd.conf file:
 ```
 # Modules
 LoadModule alias_module           /usr/lib64/httpd/modules/mod_alias.so
