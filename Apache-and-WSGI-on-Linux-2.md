@@ -8,10 +8,12 @@ var
 
 Install httpd and mod_wsgi:
 
-```sudo yum install httpd httpd-devel -y
+```
+sudo yum install httpd httpd-devel -y
 virtualenv -p python3 .janewayenv
 source ~/.janewayenv/bin/activate
-pip3 install mod_wsgi```
+pip3 install mod_wsgi
+```
 
 httpd.conf file:
 ```
