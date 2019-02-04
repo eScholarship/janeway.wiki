@@ -61,4 +61,41 @@ Define APACHE_LOG_DIR /apps/eschol/apache/logs
 Listen ${HOST}.escholarship.org:18880
 
 WSGISocketPrefix /apps/eschol/apache/var/run
+
+<VirtualHost _default_:18880>
+        RewriteEngine on
+        RewriteOptions Inherit
+
+        Alias /media/ /apps/eschol/janeway/src/media/
+        <Directory /apps/eschol/janeway/src/media>
+                Require all granted
+        </Directory>
+
+        Alias /static/ /apps/eschol/janeway/src/collected-static/
+        <Directory /apps/eschol/janeway/src/collected-static>
+                Require all granted
+        </Directory>
+
+        WSGIScriptAlias /uc/journal/ /apps/eschol/janeway/src/core/wsgi.py
+        WSGIApplicationGroup %{GLOBAL}
+        WSGIDaemonProcess janeway python-home=/apps/eschol/.janewayenv python-path=/apps/eschol/janeway/src
+        WSGIProcessGroup janeway
+
+        <Directory /apps/eschol/janeway/src/core/>
+                <Files wsgi.py>
+                        Require all granted
+                </Files>
+        </Directory>
+
+        # http://wiki.apache.org/httpd/InternalDummyConnection
+        # disable logging of the "(internal dummy connection)" requests.
+        # may be skewing traffic reported by logwatch.
+        SetEnvIf Remote_Addr "127\.0\.0\.1" loopback
+        ErrorLog ${APACHE_LOG_DIR}/janeway_error.log
+
+        # Possible values include: debug, info, notice, warn, error, crit,
+        # alert, emerg.
+        LogLevel warn
+        CustomLog ${APACHE_LOG_DIR}/janeway.log vhost_combined env=!loopback
+</VirtualHost>
 ```
