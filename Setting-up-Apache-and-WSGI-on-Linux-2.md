@@ -1,0 +1,63 @@
+Create an apache directory, inside of which the following directories must be placed:
+`
+conf
+htdocs
+logs
+var
+`
+
+Install httpd and mod_wsgi:
+`
+sudo yum install httpd httpd-devel -y
+virtualenv -p python3 .janewayenv
+source ~/.janewayenv/bin/activate
+pip3 install mod_wsgi
+`
+
+httpd.conf file:
+`
+# Modules
+LoadModule alias_module           /usr/lib64/httpd/modules/mod_alias.so
+LoadModule dir_module             /usr/lib64/httpd/modules/mod_dir.so
+LoadModule authz_host_module      /usr/lib64/httpd/modules/mod_authz_host.so
+LoadModule log_config_module      /usr/lib64/httpd/modules/mod_log_config.so
+LoadModule setenvif_module        /usr/lib64/httpd/modules/mod_setenvif.so
+LoadModule headers_module         /usr/lib64/httpd/modules/mod_headers.so
+LoadModule authz_core_module      /usr/lib64/httpd/modules/mod_authz_core.so
+LoadModule authn_core_module      /usr/lib64/httpd/modules/mod_authn_core.so
+LoadModule access_compat_module   /usr/lib64/httpd/modules/mod_access_compat.so
+LoadModule socache_shmcb_module   /usr/lib64/httpd/modules/mod_socache_shmcb.so
+LoadModule unixd_module           /usr/lib64/httpd/modules/mod_unixd.so
+LoadModule rewrite_module         /usr/lib64/httpd/modules/mod_rewrite.so
+LoadModule mpm_prefork_module     /usr/lib64/httpd/modules/mod_mpm_prefork.so
+LoadModule proxy_module           /usr/lib64/httpd/modules/mod_proxy.so
+LoadModule proxy_http_module      /usr/lib64/httpd/modules/mod_proxy_http.so
+#LoadModule wsgi_module           /usr/lib64/httpd/modules/mod_wsgi.so
+LoadModule wsgi_module            /apps/eschol/.janewayenv/lib/python3.7/site-packages/mod_wsgi/server/mod_wsgi-py37.cpython-37m-x86_64-linux-gnu.so
+
+# General config
+PidFile "/apps/eschol/apache/var/run/httpd.pid"
+ServerRoot "${HOME}/apache"
+ServerAdmin info@escholarship.org
+DocumentRoot "${HOME}/apache/htdocs"
+StartServers          5
+MinSpareServers       5
+MaxSpareServers      10
+MaxClients          150
+MaxRequestsPerChild   0
+
+# Directory and file config
+
+Define HOST pub-janeway2-dev
+DirectoryIndex index.html
+Define APACHE_LOG_DIR /apps/eschol/apache/logs
+
+# Prevent .htaccess and .htpasswd files from being viewed by Web clients. 
+<FilesMatch "^\.ht">
+  Require all denied
+</FilesMatch>
+
+Listen ${HOST}.escholarship.org:18880
+
+WSGISocketPrefix /apps/eschol/apache/var/run
+`
