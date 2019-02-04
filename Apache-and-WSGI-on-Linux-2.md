@@ -1,4 +1,4 @@
-Create an apache directory, inside of which the following directories must be placed:
+Create an `apache` directory at the same root where janeway is installed, inside of which the following directories must be placed:
 `
 conf
 htdocs
